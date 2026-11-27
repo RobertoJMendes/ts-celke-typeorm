@@ -26,3 +26,6 @@ bash
 Use o código com cuidado.
 O asterisco (*) agora deve estar ao lado da nova branch, e a main continua lá parada e intacta.
 Rode esses comandos e me mande a saída do terminal (ou diga se quer subir essa nova branch para o GitHub) para seguirmos para o próximo passo.
+
+# git commit -m "newMain -v atual"
+
