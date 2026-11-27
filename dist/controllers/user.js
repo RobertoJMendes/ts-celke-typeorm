@@ -11,10 +11,11 @@ router.post("/user", async (req, res) => {
             res.status(400).json({ msg: "Já existe, usuário cadastrado!" });
             return;
         }
+        var msg = "Cadastrado!";
         const novoUser = userRepository.create(data);
         await userRepository.save(novoUser);
-        console.log(novoUser);
-        res.status(201).json({ novoUser });
+        console.log({ novoUser, msg });
+        res.status(201).json({ novoUser, msg });
     }
     catch (error) {
         console.log(error);
