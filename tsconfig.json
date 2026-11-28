@@ -1,48 +1,41 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
+  // Documentação oficial: https://aka.ms/tsconfig
   "compilerOptions": {
-    // File Layout
-    "rootDir": "./src",
-    "outDir": "./dist",
+    /* === Estrutura de Pastas === */
+    "rootDir": "./src",                               // Pasta onde fica o código-fonte TypeScript
+    "outDir": "./dist",                               // Pasta onde o JavaScript compilado será gerado
 
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    /* === Ambiente e Módulos (Node.js Moderno) === */
+    "module": "nodenext",                             // Usa o sistema de módulos moderno do Node (ESM/CJS)
+    "target": "esnext",                               // Compila para a versão mais recente do JavaScript suportada
+    "types": ["node"],                                // Carrega apenas as definições de tipos globais do Node.js (ex: process)
+    "resolveJsonModule": true,                        // Permite importar arquivos .json diretamente no código
 
-    // Other Outputs
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    /* === Arquivos de Saída (Build e Debug) === */
+    "sourceMap": true,                                // Gera arquivos .js.map para facilitar o debug no código TS original
+    "declaration": true,                              // Gera arquivos de definição de tipos (.d.ts)
+    "declarationMap": true,                           // Mapeia os arquivos .d.ts de volta para o código-fonte .ts
 
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
+    /* === Verificação Estrita de Tipos (Segurança) === */
+    "strict": true,                                   // Ativa todas as verificações rigorosas padrão do TypeScript
+    "noUncheckedIndexedAccess": true,                 // Adiciona `undefined` ao acessar índices/chaves dinâmicas (ex: req.params.id)
+    "exactOptionalPropertyTypes": true,               // Impede atribuir `undefined` explícito a propriedades opcionais (?)
 
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
+    /* === Qualidade e Limpeza de Código === */
+    "noImplicitReturns": true,                        // Exige que todos os caminhos de uma função retornem um valor
+    "noUnusedLocals": true,                           // Emite erro se houver variáveis declaradas e não utilizadas
+    "noUnusedParameters": true,                       // Emite erro se houver parâmetros de função não utilizados (exceto com prefixo _)
+    "noFallthroughCasesInSwitch": true,               // Impede que um `case` no `switch` passe para o próximo sem `break` ou `return`
 
-    // Recommended Options
-    "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "resolveJsonModule": true // adicionado no celke
-  }
+    /* === Interoperabilidade e Decorators (TypeORM) === */
+    "verbatimModuleSyntax": true,                     // Exige `import type` para importações exclusivas de tipos
+    "isolatedModules": true,                          // Garante que cada arquivo possa ser transpilado individualmente com segurança
+    "noUncheckedSideEffectImports": true,             // Verifica se importações sem atribuição (ex: import "reflect-metadata") existem
+    "moduleDetection": "force",                       // Trata todos os arquivos como módulos ES, mesmo sem import/export
+    "skipLibCheck": true,                             // Pula a checagem de tipos dentro da pasta node_modules (acelera o build)
+    "emitDecoratorMetadata": true,                    // Emite metadados de tipos em tempo de execução (obrigatório para o TypeORM)
+    "experimentalDecorators": true                    // Habilita o uso de decorators como @Entity() e @Column()
+  },
+  "include": ["src/**/*"],                            // Garante que apenas os arquivos dentro de `src` sejam compilados
+  "exclude": ["node_modules", "dist"]                 // Ignora as pastas de dependências e de saída na compilação
 }
