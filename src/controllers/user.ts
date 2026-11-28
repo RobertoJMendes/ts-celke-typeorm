@@ -12,7 +12,7 @@ const userRepository = AppDataSource.getRepository(User);
 /**
  * Extrai e valida o ID recebido como parâmetro na URL.
  * Aceita `string | undefined` para compatibilidade com a tipagem estrita do Express.
- * 
+ *
  * @param paramId - Valor bruto vindo de `req.params.id`
  * @returns O número inteiro positivo convertido ou `null` caso seja inválido
  */
@@ -30,7 +30,7 @@ function parseId(paramId?: string): number | null {
  * Valida, limpa e extrai apenas os campos permitidos do corpo da requisição (`req.body`).
  * Isso previne vulnerabilidades de "Mass Assignment" (quando um usuário envia campos extras
  * como `id` ou `isAdmin` tentando sobrescrever colunas protegidas no banco).
- * 
+ *
  * @param body - Corpo bruto da requisição HTTP
  * @returns Um objeto contendo os dados sanitizados (`data`) ou uma mensagem de erro (`error`)
  */
@@ -41,7 +41,8 @@ function validateAndSanitizeUserInput(body: unknown) {
   // Verifica se os campos são realmente do tipo string antes de aplicar métodos de texto,
   // evitando falhas em tempo de execução caso enviem números, arrays ou objetos no JSON
   const name = typeof data?.name === "string" ? data.name.trim() : "";
-  const email = typeof data?.email === "string" ? data.email.trim().toLowerCase() : "";
+  const email =
+    typeof data?.email === "string" ? data.email.trim().toLowerCase() : "";
 
   // Verifica se algum dos campos obrigatórios ficou vazio após remover os espaços
   if (!name || !email) {
@@ -70,7 +71,9 @@ router.post("/users", async (req: Request, res: Response) => {
     const existingUser = await userRepository.findOne({ where: { email } });
     if (existingUser) {
       // Status 409 (Conflict): indica conflito com o estado atual do banco (dado duplicado)
-      res.status(409).json({ msg: "Já existe um usuário cadastrado com este e-mail!" });
+      res
+        .status(409)
+        .json({ msg: "Já existe um usuário cadastrado com este e-mail!" });
       return;
     }
 
@@ -79,7 +82,9 @@ router.post("/users", async (req: Request, res: Response) => {
     await userRepository.save(novoUser);
 
     // 4. Retorna status 201 (Created) junto com os dados do usuário recém-criado
-    res.status(201).json({ user: novoUser, msg: "Usuário cadastrado com sucesso!" });
+    res
+      .status(201)
+      .json({ user: novoUser, msg: "Usuário cadastrado com sucesso!" });
   } catch (error) {
     console.error("Erro ao cadastrar usuário:", error);
     res.status(500).json({ msg: "Erro interno ao cadastrar usuário." });
@@ -180,7 +185,9 @@ router.put("/users/:id", async (req: Request, res: Response) => {
     const updatedUser = await userRepository.save(user);
 
     // 6. Retorna o registro atualizado
-    res.status(200).json({ user: updatedUser, msg: "Usuário atualizado com sucesso!" });
+    res
+      .status(200)
+      .json({ user: updatedUser, msg: "Usuário atualizado com sucesso!" });
   } catch (error) {
     console.error("Erro ao atualizar usuário:", error);
     res.status(500).json({ msg: "Erro interno ao atualizar usuário." });
